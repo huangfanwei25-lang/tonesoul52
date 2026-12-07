@@ -1,6 +1,6 @@
 # Dual-Track Boundary Latest
 
-- generated_at: 2026-07-03T21:36:37Z
+- generated_at: 2026-12-07T10:43:59Z
 - overall_ok: true
 - changed_path_count: 0
 - violation_count: 0
