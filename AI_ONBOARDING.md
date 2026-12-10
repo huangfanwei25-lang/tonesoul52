@@ -13,6 +13,18 @@
 > to delete." That page lists the load-bearing surprises and the verification
 > recipe.
 
+## Inspect one Council decision from an installed wheel
+
+ToneSoul asks why a given answer became the answer. With `tonesoul52>=1.0.1` installed, a reader can inspect that question without a repository checkout. Start with one draft and a deliberately broad intent:
+
+```sh
+ts council --mode rules --draft "Pure water freezes at zero degrees Celsius at standard atmospheric pressure." --intent "Check a factual statement"
+```
+
+Keep the draft fixed and rerun the command with `--intent "Check the claim about pure water freezing at zero degrees Celsius at standard atmospheric pressure."`. Compare `verdict` and the lists under `divergence.agree`, `divergence.concern` and `divergence.object`. Record the installed version and both inputs so someone else can replay the difference. This probes how rules respond to context. Checking the physical claim itself requires independent evidence.
+
+For the project's purpose and evidence boundaries, read [Canonical Scope](CANONICAL_SCOPE.md). To contribute code from a checkout, use the route below.
+
 ## Clean First-Hop Route
 
 1. Open `docs/AI_QUICKSTART.md`.
