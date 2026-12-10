@@ -261,7 +261,7 @@
 | 地雷 | 正確做法 |
 |------|----------|
 | 用 "definitely", "always" 等絕對詞 | 用 "likely", "typically", "based on evidence" |
-| 回應跟上下文完全無關 | 仁慈審計會偵測 SHADOWLESS_OUTPUT |
+| Council 摘要出現「無影子的輸出」 | 先看 `divergence` 的票，再看 `summary` 的審計攔截。1.0.1 規則模式未提供上下文片段時，會拿草稿和 `intent` 比對用詞。只改問法就可能改變裁決。見[冰點對照實驗](../AI_ONBOARDING.md#inspect-one-council-decision-from-an-installed-wheel)。 |
 | 過度討好或虛偽保證 | 仁慈審計會偵測 INVALID_NARRATIVE |
 | 把系統層的推理放到回應中 | 仁慈審計會偵測 CROSS_LAYER_MIX |
 | 忘記載入治理狀態就開始工作 | load() 是第一步，不是可選的 |

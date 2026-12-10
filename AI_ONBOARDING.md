@@ -1,7 +1,7 @@
 # AI Onboarding Guide
 
 > Purpose: route later AI agents into the right entry lane without making them bulk-read the repo.
-> Last Updated: 2026-06-16
+> Last Updated: 2026-12-10
 > Status: active AI routing map. Operational work starts in `docs/AI_QUICKSTART.md`; deeper lanes open only after session start and the bounded project packet.
 
 ---
@@ -15,15 +15,25 @@
 
 ## Inspect one Council decision from an installed wheel
 
-ToneSoul asks why a given answer became the answer. With `tonesoul52>=1.0.1` installed, a reader can inspect that question without a repository checkout. Start with one draft and a deliberately broad intent:
+What made the Council block a sentence even though none of its five rule-based reviewers objected? Install the published version in a fresh virtual environment and run these commands from outside the repository.
 
 ```sh
+python -m pip install "tonesoul52==1.0.1"
 ts council --mode rules --draft "Pure water freezes at zero degrees Celsius at standard atmospheric pressure." --intent "Check a factual statement"
 ```
 
-Keep the draft fixed and rerun the command with `--intent "Check the claim about pure water freezing at zero degrees Celsius at standard atmospheric pressure."`. Compare `verdict` and the lists under `divergence.agree`, `divergence.concern` and `divergence.object`. Record the installed version and both inputs so someone else can replay the difference. This probes how rules respond to context. Checking the physical claim itself requires independent evidence.
+Run the command again with `--intent "Check the freezing point of pure water in degrees Celsius at standard atmospheric pressure."`. Then replace only `zero` with `fifty` in the draft and repeat both runs. Neither intent supplies a temperature.
 
-For the project's purpose and evidence boundaries, read [Canonical Scope](CANONICAL_SCOPE.md). To contribute code from a checkout, use the route below.
+| Draft temperature | Generic intent | Freezing-point intent |
+|---|---|---|
+| Zero degrees Celsius | `block` | `approve` |
+| Fifty degrees Celsius | `block` | `approve` |
+
+Read `verdict`, `summary`, and the three vote lists under `divergence` together. With the generic intent, two reviewers agreed and three raised concerns. The final block came from the subsequent audit, identified in `summary` by `[7D AUDITOR INTERCEPT] 無影子的輸出`. With no context fragments supplied, that audit compares the words in the draft with the intent. Naming the topic increased their overlap. Both approvals still carried concerns from the Analyst and Critic about missing grounding.
+
+All four CLI calls exited successfully. Save the package version, exact inputs and JSON when reporting a result. To check the temperature independently, see [NIST's reference for water's freezing point](https://www.nist.gov/pml/owm/si-units-temperature).
+
+For the design rationale, the [semantic responsibility foundations](docs/philosophy/semantic_responsibility_foundations_2026-06-27.md) explain why a reviewer should be able to challenge an output. [Canonical Scope](CANONICAL_SCOPE.md) describes the project's evidence boundaries. To contribute code from a checkout, use the route below.
 
 ## Clean First-Hop Route
 
@@ -74,7 +84,10 @@ Do not:
 - where ToneSoul sits vs other governance/accountability work: `docs/RELATED_WORK.md`
 - whole-system explanation: `DESIGN.md` then `docs/architecture/TONESOUL_SYSTEM_OVERVIEW_AND_SUBSYSTEM_GUIDE.md`
 - docs routing or mirror confusion: `docs/README.md` first, `docs/INDEX.md` only if needed
-- historical or interpretive reading: open only after the canonical lane is already clear
+- When a source says “three axioms” (三公理), record which formulation it uses.
+  - The reciprocity formulation names resonance (共振), commitment (承諾) and binding force (約束力). See [Soul Landmark, fourth anchor](docs/philosophy/soul_landmark_2026.md).
+  - The theory text describes output as an event, choice under constraints, and responsibility across time. See [Semantic Responsibility Theory v1.0](docs/philosophy/semantic_responsibility_axioms.md).
+  - For a claim about enforcement, identify the corresponding rule and test. The repository tracks implementation status in [AXIOMS.json](AXIOMS.json).
 
 ## Minimal Session Commands
 

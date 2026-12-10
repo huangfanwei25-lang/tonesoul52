@@ -59,7 +59,9 @@ ts validate draft.txt --json
 python scripts/run_changed_surface_checks.py --repo-root . --changed-file README.md --out-dir temp/quickstart
 ```
 
-第二個命令應推導出 `documentation`、`external_effect_status: not_assessed`，以及 `protected_paths`、`docs_consistency`、`doc_links`、`diff_check` 四項檢查。這份 `experimental / shadow` receipt **不是發布許可**。
+只安裝套件也能重跑冰點案例，觀察同一句話換個問法，為什麼會從 `block` 變成 `approve`。見 [1.0.1 的四組對照](AI_ONBOARDING.md#inspect-one-council-decision-from-an-installed-wheel)。
+
+最後一行的倉庫檢查應推導出 `documentation`、`external_effect_status: not_assessed`，以及 `protected_paths`、`docs_consistency`、`doc_links`、`diff_check` 四項檢查。這份 `experimental / shadow` receipt **不是發布許可**。
 
 如果要進一步開發，再安裝 source：
 
