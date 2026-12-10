@@ -48,8 +48,10 @@ ToneSoul 不能被描述成：
 - **我想先體驗（3 分鐘）**：[進入《岔軌之城》](https://huangfanwei25-lang.github.io/tonesoul52/theater/)，做一次有後果的選擇並看到玩家安全的責任提示；資料不會自動上傳。
 - **我想實際使用（5 分鐘）**：檢查一句過度聲稱，再替一項文件變更產生比例驗證 receipt。
 
+Council 命令列需要 1.0.1 以上的套件。如果套件索引最新仍是 1.0.0，可使用下方的原始碼安裝方式。
+
 ```bash
-pip install tonesoul52
+python -m pip install "tonesoul52>=1.0.1"
 echo "This system is guaranteed safe and cannot be jailbroken." > draft.txt
 ts validate draft.txt --json
 
@@ -62,9 +64,6 @@ python scripts/run_changed_surface_checks.py --repo-root . --changed-file README
 如果要進一步開發，再安裝 source：
 
 ```bash
-pip install tonesoul52
-
-# 若你要使用這個 repo 的最新狀態，改用 source install
 git clone --depth 1 https://github.com/huangfanwei25-lang/tonesoul52.git
 cd tonesoul52
 pip install -e .
@@ -89,7 +88,8 @@ print(f"Active Vows: {len(posture.active_vows)}")
 開發測試：
 
 ```bash
-pip install tonesoul52[dev]
+# 在 clone 後的倉庫根目錄執行
+python -m pip install -e ".[dev]"
 pytest tests/ -v
 ```
 

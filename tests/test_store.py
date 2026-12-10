@@ -60,6 +60,11 @@ def test_disabled_redis_url_argument_skips_redis(monkeypatch) -> None:
     assert store.backend_name == "file"
 
 
+def test_file_store_selection_keeps_cli_stdout_clear(capsys) -> None:
+    store_module.get_store(force_file=True)
+    assert capsys.readouterr().out == ""
+
+
 def test_file_store_get_state_ignores_corrupt_json(tmp_path: Path, capsys) -> None:
     state_path = tmp_path / "governance_state.json"
     state_path.write_text("{not-json", encoding="utf-8")

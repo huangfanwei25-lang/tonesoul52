@@ -7,6 +7,14 @@
 
 ---
 
+## PyPI wheel release (2026-12-10)
+
+- [x] Reproduce the published 1.0.0 Council import failure in an isolated install.
+- [x] Validate the 1.0.1 wheel built from its sdist and run the rules Council outside the checkout.
+- The release receipt is the successful **Verify published artifact hashes** job for tag `v1.0.1`, which compares both PyPI SHA-256 digests with the tested artifacts.
+
+---
+
 ## Active Program: Reality Sync Patchset (2026-06-13)
 > Ratified by owner 2026-06-13 after the 2026-06-12 eleven-agent external audit.
 > The constraint set below is an **active vow set**, not a task checklist — every

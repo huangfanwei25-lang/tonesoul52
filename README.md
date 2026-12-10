@@ -26,7 +26,7 @@ It focuses on three practical moves:
 - **Use it in 5 minutes** — run one model-free overclaim check, then generate a proportional verification receipt for a documentation change:
 
 ```bash
-pip install tonesoul52
+python -m pip install "tonesoul52>=1.0.1"
 echo "This system is guaranteed safe and cannot be jailbroken." > draft.txt
 ts validate draft.txt --json
 
@@ -110,10 +110,10 @@ Or play the public, static accountability game in the browser:
 
 [https://huangfanwei25-lang.github.io/tonesoul52/theater/](https://huangfanwei25-lang.github.io/tonesoul52/theater/)
 
-Install from PyPI, or use source install when you need the exact repository state:
+The Council CLI requires the 1.0.1 wheel or later. If your package index still serves only 1.0.0, use the source install below.
 
 ```bash
-pip install tonesoul52
+python -m pip install "tonesoul52>=1.0.1"
 
 # source install
 git clone --depth 1 https://github.com/huangfanwei25-lang/tonesoul52.git
