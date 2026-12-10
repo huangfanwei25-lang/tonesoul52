@@ -19,6 +19,7 @@ Pub/sub (Redis only — FileStore silently skips):
 
 from __future__ import annotations
 
+import logging
 import os
 import threading
 
@@ -50,6 +51,7 @@ __ts_purpose__ = "Persistent key-value store abstraction over Redis and JSON fal
 # Factory
 # ---------------------------------------------------------------------------
 
+logger = logging.getLogger(__name__)
 _store_singleton = None
 _store_lock = threading.Lock()
 _DISABLED_REDIS_URL_VALUES = frozenset({"", "0", "off", "disabled", "none", "false", "file"})
@@ -120,7 +122,7 @@ def _try_redis(url: str):
         from tonesoul.backends.redis_store import RedisStore
 
         store = RedisStore(client)
-        print(f"[ToneSoul] Storage: Redis ({url})")
+        logger.info("Using Redis storage")
         return store
     except Exception:
         return None
@@ -129,5 +131,5 @@ def _try_redis(url: str):
 def _make_file_store():
     from tonesoul.backends.file_store import FileStore
 
-    print("[ToneSoul] Storage: FileStore (Redis not available)")
+    logger.info("Using file storage")
     return FileStore()

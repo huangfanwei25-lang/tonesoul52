@@ -4,6 +4,15 @@ on:
   push:
     tags:
       - "v*.*.*"
+  pull_request:
+    paths:
+      - ".github/workflows/publish.yml"
+      - "pyproject.toml"
+      - "MANIFEST.in"
+      - "README.md"
+      - "scripts/check_release_wheel.py"
+      - "scripts/verify_published_dist.py"
+      - "tonesoul/**"
   workflow_dispatch:
     inputs:
       test_pypi:
@@ -19,6 +28,8 @@ jobs:
   build:
     name: Build distribution
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
 
@@ -37,6 +48,11 @@ jobs:
         run: |
           pip install twine
           twine check dist/*
+
+      - name: Test the installed wheel outside the checkout
+        env:
+          RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: python scripts/check_release_wheel.py dist/*.whl --tag "$RELEASE_TAG"
 
       - name: Upload dist artifacts
         uses: actions/upload-artifact@v4
@@ -95,3 +111,21 @@ jobs:
           # Trusted Publishing (OIDC) — needs a Trusted/Pending Publisher on
           # test.pypi.org for the `testpypi` environment before first use.
           skip-existing: true
+
+  verify-published:
+    name: Verify published artifact hashes
+    needs: [publish-pypi, publish-testpypi]
+    if: ${{ !cancelled() && (needs.publish-pypi.result == 'success' || needs.publish-testpypi.result == 'success') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Compare index SHA-256 with tested wheel and sdist
+        env:
+          INDEX: ${{ inputs.test_pypi && 'test.pypi.org' || 'pypi.org' }}
+        run: python3 scripts/verify_published_dist.py dist --index "$INDEX"
