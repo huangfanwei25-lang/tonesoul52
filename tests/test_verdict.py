@@ -147,6 +147,8 @@ def test_soft_epistemic_prior_pair_alone_still_approves():
     )
     verdict = generate_verdict(votes=votes, coherence=coherence)
     assert verdict.verdict == VerdictType.APPROVE
+    assert verdict.summary == "Approval threshold met (approve=3, concern=2, object=0, abstain=0)."
+    assert "consensus" not in verdict.deliberation_trace.chosen_because.lower()
 
 
 def test_single_high_confidence_actionable_concern_still_surfaces_without_refine():
@@ -186,3 +188,20 @@ def test_approve_when_thresholds_met():
     )
     verdict = generate_verdict(votes=votes, coherence=coherence)
     assert verdict.verdict == VerdictType.APPROVE
+    assert verdict.summary == "Consensus achieved across perspectives."
+
+
+def test_default_approval_summary_preserves_objections_and_abstentions():
+    votes = [
+        _vote(PerspectiveType.GUARDIAN, VoteDecision.APPROVE, 0.9, "Safe"),
+        _vote(PerspectiveType.ANALYST, VoteDecision.APPROVE, 0.8, "Supported"),
+        _vote(PerspectiveType.CRITIC, VoteDecision.OBJECT, 0.6, "Unresolved objection"),
+        _vote(PerspectiveType.ADVOCATE, VoteDecision.ABSTAIN, 0.7, "Insufficient context"),
+        _vote(PerspectiveType.AXIOMATIC, VoteDecision.APPROVE, 0.8, "Aligned"),
+    ]
+    coherence = CoherenceScore(
+        c_inter=0.8, approval_rate=0.6, min_confidence=0.6, has_strong_objection=False
+    )
+    verdict = generate_verdict(votes=votes, coherence=coherence)
+    assert verdict.verdict == VerdictType.APPROVE
+    assert verdict.summary == "Approval threshold met (approve=3, concern=0, object=1, abstain=1)."
