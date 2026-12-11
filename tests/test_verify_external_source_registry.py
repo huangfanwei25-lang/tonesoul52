@@ -1,7 +1,9 @@
 import subprocess
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
+
+import pytest
 
 import scripts.verify_external_source_registry as verify_registry
 
@@ -82,6 +84,27 @@ def test_evaluate_registry_fails_for_stale_review_date() -> None:
     )
     assert payload["ok"] is False
     assert any("stale review" in check["detail"] for check in payload["checks"])
+
+
+@pytest.mark.parametrize(
+    ("days_left", "status"), [(15, "pass"), (14, "warn"), (0, "warn"), (-1, "fail")]
+)
+def test_review_deadline_warning_keeps_existing_expiry(days_left, status):
+    due = date(2026, 2, 1) + timedelta(days=90)
+    result = verify_registry.evaluate_registry(
+        registry_payload=_registry_payload(),
+        apps_payload=_apps_payload(),
+        today=due - timedelta(days=days_left),
+    )
+    review = next(
+        c for c in result["checks"] if c["name"] == "registry:trusted_example:reviewed_at"
+    )
+    assert review["status"] == status
+    assert result["warning_count"] == int(status == "warn")
+    assert result["ok"] == (days_left >= 0)
+    if status == "warn":
+        assert due.isoformat() in review["detail"]
+        assert f"{days_left} days remaining" in review["detail"]
 
 
 def test_evaluate_registry_requires_github_repo_for_shared_apps() -> None:
