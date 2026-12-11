@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 
@@ -65,6 +66,22 @@ def _job_steps(payload: dict[str, Any], job_name: str) -> list[dict[str, Any]]:
     steps = job.get("steps", [])
     assert isinstance(steps, list)
     return [step for step in steps if isinstance(step, dict)]
+
+
+def test_lint_jobs_share_pinned_tool_versions() -> None:
+    pins = ".github/requirements-lint.txt"
+    jobs = (
+        (Path(".github/workflows/test.yml"), "lint", "Install dependencies", "-r"),
+        (LEGACY_CI_WORKFLOW_PATH, "lint", "Install lint tools", "-r"),
+        (PYTEST_CI_WORKFLOW_PATH, "pytest", "Install dependencies", "-c"),
+    )
+    for workflow, job, step, option in jobs:
+        install = _find_step(_job_steps(_load_yaml(workflow), job), step)
+        assert f"{option} {pins}" in install["run"]
+
+    requirements = Path(pins).read_text(encoding="utf-8")
+    for tool in ("black", "ruff"):
+        assert re.search(rf"^{tool}==[0-9][a-zA-Z0-9.+!-]*$", requirements, re.MULTILINE)
 
 
 def test_agent_integrity_workflow_uses_shared_checker_without_inline_hashes() -> None:

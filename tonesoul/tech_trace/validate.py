@@ -135,8 +135,8 @@ def main() -> int:
                 json.dump(result, handle, indent=2)
     if issues:
         print(f"Tech-Trace normalize validation FAIL: {args.normalize}")
-        for issue in issues:
-            print(f"- {issue}")
+        for message in issues:
+            print(f"- {message}")
         return 1
     print(f"Tech-Trace normalize validation PASS: {args.normalize}")
     return 0
