@@ -11,7 +11,6 @@ import os
 from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
 
 from tonesoul.council.council_cli import _build_council_request
 from tonesoul.council.runtime import CouncilRuntime
@@ -20,7 +19,9 @@ from tonesoul.council.runtime import CouncilRuntime
 def measure(draft: str, intent: str) -> dict:
     request = _build_council_request(draft, intent, "rules")
     previous = Path.cwd()
-    with TemporaryDirectory() as work, patch.dict(os.environ, {"TONESOUL_FORCE_FILE_STORE": "1"}):
+    with TemporaryDirectory() as work:
+        request.context["persist_council_verdict"] = False
+        request.context["record_self_memory"] = str(Path(work) / "self_journal.jsonl")
         try:
             os.chdir(work)
             verdict = CouncilRuntime().deliberate(request)
