@@ -1,7 +1,7 @@
 # External Source Trust Policy
 
 > Purpose: define the trust boundary and allowlist policy for external links and curated outside sources.
-> Last Updated: 2026-03-23
+> Last Updated: 2026-12-11
 
 ## Why this exists
 
@@ -16,6 +16,8 @@ Under a "dark-forest" assumption, unknown URLs are untrusted until they pass exp
 4. Host must be in project allowlist (`spec/external_source_registry.yaml`).
 5. Every curated source must include `reviewed_at` and stay within `review_cycle_days`.
 6. Shared open-source app repos must use `github.com` origin URLs.
+
+The verifier checks the URLs recorded in the registry. During a review, follow HTTPS redirects, check the final hostname against the allowlist, and confirm that the source still serves its stated purpose.
 
 ## Canonical Registry
 
@@ -34,7 +36,7 @@ python scripts/verify_external_source_registry.py --strict
 - Supply chain and vulnerability intelligence:
   - https://osv.dev/
   - https://scorecard.dev/
-  - https://sigstore.dev/
+  - https://www.sigstore.dev/
   - https://theupdateframework.io/
   - https://nvd.nist.gov/
 - Open research / data infrastructure:

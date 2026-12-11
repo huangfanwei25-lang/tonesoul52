@@ -1,13 +1,9 @@
-# Re-reviewed 2026-06-15 by claude-opus-4-8 (Fan-Wei authorized) per the
-# review_cycle_days policy — the prior 2026-02-14 cycle had aged to 121 days.
-# Verification performed: all 15 source URLs fetched live this session — 13
-# returned HTTP 200; nvd.nist.gov and openalex.org returned 403 to bare curl but
-# 200 with a browser User-Agent (bot-block, not down — OpenAlex API also 200).
-# All hosts remain in allowed_hosts; all rationales still hold; no source added or
-# removed. This is a genuine re-affirmation, not a date bump.
+# Reviewed 2026-12-11. All 15 source URLs reached an HTTP 200 response over HTTPS.
+# The Sigstore homepage and OpenAlex documentation returned permanent redirects.
+# Their final hosts were checked against the projects' own pages and are listed below.
 policy:
   owner: "ToneSoul Guardian Council"
-  updated_at: "2026-06-15"
+  updated_at: "2026-12-11"
   review_cycle_days: 120
   blocked_hosts:
     - "bit.ly"
@@ -26,6 +22,7 @@ policy:
     - "scorecard.dev"
     - "openssf.org"
     - "sigstore.dev"
+    - "www.sigstore.dev"
     - "docs.sigstore.dev"
     - "theupdateframework.io"
     - "nvd.nist.gov"
@@ -34,6 +31,7 @@ policy:
     - "zenodo.org"
     - "openalex.org"
     - "docs.openalex.org"
+    - "help.openalex.org"
     - "aclanthology.org"
     - "arxiv.org"
     - "proceedings.mlr.press"
@@ -45,7 +43,7 @@ registries:
     urls:
       - "https://osv.dev/"
       - "https://google.github.io/osv.dev/data/"
-    reviewed_at: "2026-06-15"
+    reviewed_at: "2026-12-11"
     rationale: "Open source vulnerability aggregation and schema-backed feeds."
 
   - id: "scorecard"
@@ -54,16 +52,16 @@ registries:
     urls:
       - "https://scorecard.dev/"
       - "https://openssf.org/projects/scorecard/"
-    reviewed_at: "2026-06-15"
+    reviewed_at: "2026-12-11"
     rationale: "Repository security posture scoring for dependency intake."
 
   - id: "sigstore"
     name: "Sigstore"
     category: "artifact-signing"
     urls:
-      - "https://sigstore.dev/"
+      - "https://www.sigstore.dev/"
       - "https://docs.sigstore.dev/"
-    reviewed_at: "2026-06-15"
+    reviewed_at: "2026-12-11"
     rationale: "Transparent signing and verification for release artifacts."
 
   - id: "tuf"
@@ -71,7 +69,7 @@ registries:
     category: "supply-chain-hardening"
     urls:
       - "https://theupdateframework.io/"
-    reviewed_at: "2026-06-15"
+    reviewed_at: "2026-12-11"
     rationale: "Compromise-resilient update metadata model."
 
   - id: "nvd"
@@ -79,7 +77,7 @@ registries:
     category: "vulnerability-intel"
     urls:
       - "https://nvd.nist.gov/"
-    reviewed_at: "2026-06-15"
+    reviewed_at: "2026-12-11"
     rationale: "Authoritative CVE enrichment source from NIST."
 
   - id: "huggingface_datasets"
@@ -87,15 +85,15 @@ registries:
     category: "open-datasets"
     urls:
       - "https://huggingface.co/datasets"
-    reviewed_at: "2026-06-15"
-    rationale: "Large open dataset hub with dataset cards and licensing metadata."
+    reviewed_at: "2026-12-11"
+    rationale: "Dataset hub with dataset cards and optional licensing metadata."
 
   - id: "zenodo"
     name: "Zenodo"
     category: "research-archive"
     urls:
       - "https://zenodo.org/"
-    reviewed_at: "2026-06-15"
+    reviewed_at: "2026-12-11"
     rationale: "Citable open research repository with DOI support."
 
   - id: "openalex"
@@ -103,8 +101,8 @@ registries:
     category: "scholarly-graph"
     urls:
       - "https://openalex.org/"
-      - "https://docs.openalex.org/"
-    reviewed_at: "2026-06-15"
+      - "https://help.openalex.org/"
+    reviewed_at: "2026-12-11"
     rationale: "Open scholarly metadata graph and API."
 
   - id: "aclanthology"
@@ -112,7 +110,7 @@ registries:
     category: "research-archive"
     urls:
       - "https://aclanthology.org/"
-    reviewed_at: "2026-06-15"
+    reviewed_at: "2026-12-11"
     rationale: "Primary NLP venue archive."
 
   - id: "arxiv"
@@ -120,7 +118,7 @@ registries:
     category: "research-preprint"
     urls:
       - "https://arxiv.org/"
-    reviewed_at: "2026-06-15"
+    reviewed_at: "2026-12-11"
     rationale: "Primary preprint archive for rapid technical discovery."
 
   - id: "pmlr"
@@ -128,5 +126,5 @@ registries:
     category: "research-archive"
     urls:
       - "https://proceedings.mlr.press/"
-    reviewed_at: "2026-06-15"
-    rationale: "Peer-reviewed ML conference proceedings host."
+    reviewed_at: "2026-12-11"
+    rationale: "Machine learning conference and workshop proceedings."
