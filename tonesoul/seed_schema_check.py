@@ -147,8 +147,8 @@ def main() -> int:
     issues = check_seed_schema(seed)
     if issues:
         print(f"Seed schema FAIL: {seed_path}")
-        for issue in issues:
-            print(f"- {issue}")
+        for message in issues:
+            print(f"- {message}")
         return 1
     print(f"Seed schema PASS: {seed_path}")
     return 0

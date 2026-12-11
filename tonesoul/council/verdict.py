@@ -3,7 +3,11 @@ from __future__ import annotations
 from typing import List, Union
 
 from .deliberation_trace import AlternativePath, DeliberationTrace
-from .summary_generator import build_divergence_analysis, format_stance_declaration
+from .summary_generator import (
+    build_divergence_analysis,
+    format_approval_summary,
+    format_stance_declaration,
+)
 from .types import (
     CoherenceScore,
     CouncilVerdict,
@@ -412,7 +416,7 @@ def generate_verdict(
 
     trace = DeliberationTrace(
         chosen_verdict="approve",
-        chosen_because="Consensus achieved: coherence above threshold, no blocking concerns.",
+        chosen_because="Coherence met the approval threshold and no blocking or refinement rule applied.",
         alternatives=alternatives,
         deciding_factors=factors,
     )
@@ -420,7 +424,7 @@ def generate_verdict(
         verdict=VerdictType.APPROVE,
         coherence=coherence,
         votes=votes,
-        summary="Consensus achieved across perspectives.",
+        summary=format_approval_summary(votes),
         deliberation_trace=trace,
     )
 

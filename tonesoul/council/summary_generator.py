@@ -316,6 +316,14 @@ def _decision_distribution(votes: List[PerspectiveVote]) -> Dict[str, int]:
     return distribution
 
 
+def format_approval_summary(votes: List[PerspectiveVote]) -> str:
+    distribution = _decision_distribution(votes)
+    if votes and distribution["approve"] == len(votes):
+        return "Consensus achieved across perspectives."
+    tally = ", ".join(f"{decision}={count}" for decision, count in distribution.items())
+    return f"Approval threshold met ({tally})."
+
+
 def _reasoning_specificity_score(text: str) -> float:
     cleaned = text.strip()
     if not cleaned:
