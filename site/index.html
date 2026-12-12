@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ToneSoul - Epistemic Defense for AI</title>
   <meta name="description" content="ToneSoul is a runnable, model-free accountability layer for AI output: it flags claim-boundary crossings and unsupported confidence, preserves per-perspective dissent, and publishes its own measured misses (lexical / paraphrase-permeable, fixture-scoped). It does not make a model correct or safe.">
-  <meta name="keywords" content="epistemic defense, AI accountability, categorical refusal, AI governance, deontological AI safety, council deliberation, surfaced dissent, evidence chain, claim boundary, auditable AI, semantic responsibility, visible deliberation">
+  <meta name="keywords" content="epistemic defense, AI accountability, claim boundaries, AI governance, deontological AI safety, council deliberation, surfaced dissent, evidence chain, claim boundary, auditable AI, semantic responsibility, visible deliberation">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="help" type="text/plain" href="llms.txt" title="ToneSoul for AI readers / 語魂導讀">
   <link rel="canonical" href="https://huangfanwei25-lang.github.io/tonesoul52/">
   <meta property="og:title" content="ToneSoul - Epistemic Defense for AI">
   <meta property="og:description" content="A runnable, model-free accountability layer for AI output. Flags claim-boundary crossings and unsupported confidence, preserves dissent, and publishes its own measured misses (lexical / paraphrase-permeable). Not a safety proof.">
@@ -17,8 +18,10 @@
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
     "name": "ToneSoul",
-    "alternateName": "語魂",
-    "description": "Open-source epistemic defense for AI. Categorically refuses claims it cannot verify (consciousness-claim, safety-certification, legal-proof from AXIOMS.json meta.not_for), surfaces per-perspective dissent on other ungrounded claims, and provides architectural infrastructure for accountability after errors occur. Three mechanisms: hard limits (categorical refusal), traceable evidence (per-perspective dissent + evidence_chain), externalized evaluation (five council perspectives, not AI self-report).",
+    "alternateName": ["語魂", "YuHun", "tonesoul52"],
+    "subjectOf": {"@type": "DigitalDocument", "url": "https://huangfanwei25-lang.github.io/tonesoul52/llms.txt", "inLanguage": ["en", "zh-Hant"]},
+    "sameAs": "https://pypi.org/project/tonesoul52/",
+    "description": "Open-source AI governance toolkit. ToneSoul checks drafts for boundary claims and preserves disagreement for review. Its lexical rules can miss paraphrases. An approval cannot establish factual accuracy.",
     "url": "https://github.com/huangfanwei25-lang/tonesoul52",
     "codeRepository": "https://github.com/huangfanwei25-lang/tonesoul52",
     "programmingLanguage": "Python",
@@ -43,7 +46,7 @@
         "name": "What is ToneSoul?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "ToneSoul is open-source epistemic defense for AI. It categorically refuses claims it cannot verify (forbidden claim classes from AXIOMS.json meta.not_for: consciousness-claim, safety-certification, legal-proof), surfaces per-perspective dissent on other ungrounded claims, and provides architectural infrastructure for accountability after errors occur. Most AI safety work tries to make errors statistically less likely (probabilistic optimization). ToneSoul accepts errors will happen and focuses on three mechanisms: hard limits (categorical refusal), traceable evidence (per-perspective dissent and evidence_chain), and externalized evaluation (five council perspectives that do not trust AI self-report)."
+          "text": "ToneSoul (語魂) is an open-source AI accountability project. It makes a draft, its evidence and objections available for review so a later reviewer can revisit a decision."
         }
       },
       {
@@ -51,7 +54,7 @@
         "name": "How does ToneSoul differ from probabilistic AI safety approaches?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Most AI safety work is probabilistic optimization — RAG, confidence scoring, calibration tuning, fine-tuning — all try to reduce error probability statistically. ToneSoul is deontological epistemic defense: it accepts errors will happen and provides categorical refusal of forbidden claim classes plus accountability infrastructure for the rest. It does not optimize confidence; it surfaces visible deliberation. Slogan: most AI safety optimizes; ToneSoul defends. ToneSoul also operates at runtime (not training-time) and works with any LLM via adapter."
+          "text": "ToneSoul can review a draft at runtime without retraining the model. Its rule-based checks flag some phrasings and can miss paraphrases. Council approval does not verify the facts."
         }
       },
       {
@@ -59,7 +62,7 @@
         "name": "What are ToneSoul's core axioms?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "ToneSoul has 8 immutable axioms (plus the E0 existential principle, Choice Before Identity): (1) Law of Continuity — every event must be traceable, (2) Responsibility Threshold — high-risk actions require audit logs, (3) Governance Gate (POAV) — major decisions need 0.92 consensus, (4) Non-Zero Tension Principle — a system with zero tension is dead, (5) Mirror Recursion — self-reflection must increase accuracy, (6) User Sovereignty Constraint — no action may verifiably harm the user, (7) Semantic Field Conservation — the system is a damper, not an amplifier, (8) Memory Sovereignty — the user owns their memory state."
+          "text": "AXIOMS.json describes principles such as continuity, user sovereignty and responsibility. The file distinguishes the intended boundaries from what the current implementation enforces."
         }
       }
     ]
@@ -318,7 +321,9 @@
           <span class="l-zh">一層可以跑起來的、<strong>不需要模型</strong>的 AI 輸出問責層。貼上一段草稿,它會標出越界的宣稱與沒有根據的自信、保留每個視角的異議——而且很少見地——<strong>連自己的失誤也公開</strong>,不只秀戰績。</span>
         </div>
         <div class="sec-text" style="font-style: italic; opacity: 0.78; font-size: 1.0rem; margin-top: -0.5rem; margin-bottom: 1.5rem;">It does not make a model correct or safe. It makes a draft's claims, boundaries, and dissent inspectable before the answer is treated as final.</div>
-        <div class="sec-text" style="font-family: 'JetBrains Mono'; font-size: 0.9rem; margin-bottom: 2rem;">Python 3.10+ | Apache 2.0 | model-free runtime | try it with zero install ↓</div>
+        <div class="sec-text" style="font-family: 'JetBrains Mono'; font-size: 0.9rem; margin-bottom: 2rem;">Python 3.10+ | Apache 2.0 | model-free runtime | try it with zero install ↓<br>
+          <a href="llms.txt" style="color: var(--accent)">For AI readers / 語魂導讀</a> · <a href="choice-example.json" style="color: var(--accent)">Review a decision (JSON)</a>
+        </div>
         <div class="cta-row" style="display: flex; gap: 1.5rem; font-family: 'JetBrains Mono'; font-size: 0.95rem;">
           <a href="https://github.com/huangfanwei25-lang/tonesoul52" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border: 1px solid var(--accent); padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">View on GitHub →</a>
           <a data-route="getting-started" href="#getting-started" style="color: var(--bg); background: var(--accent); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">Get Started →</a>
@@ -388,8 +393,8 @@
         <p>Three families of AI safety / governance approaches, with their fundamental stance toward error:</p>
         <table>
           <tr><th></th><th>Traditional AI</th><th>Probabilistic Optimization<br><small>(RAG / CFV / calibration)</small></th><th>ToneSoul<br><small>(epistemic defense)</small></th></tr>
-          <tr><td><strong>Stance toward error</strong></td><td>Avoid via training</td><td>Reduce probability</td><td>Accept; categorically refuse forbidden classes; surface the rest</td></tr>
-          <tr><td><strong>Confidence handling</strong></td><td>Implicit</td><td>Continuous score (0.78, 0.61...)</td><td>Categorical for forbidden claims; surfaced dissent for the rest</td></tr>
+          <tr><td><strong>Stance toward error</strong></td><td>Avoid via training</td><td>Reduce probability</td><td>Flag boundary claims and surface disagreement</td></tr>
+          <tr><td><strong>Confidence handling</strong></td><td>Implicit</td><td>Continuous score (0.78, 0.61...)</td><td>Lexical checks and recorded dissent</td></tr>
           <tr><td><strong>Trust in AI introspection</strong></td><td>High</td><td>High (self-reported confidence)</td><td>Low (external council evaluation, not self-report)</td></tr>
           <tr><td><strong>On unverifiable claims</strong></td><td>May produce</td><td>Softens via confidence</td><td>Refuses forbidden classes by intent — lexical check, paraphrase can slip</td></tr>
           <tr><td><strong>Refusal style</strong></td><td>Rule-bound</td><td>Probabilistic gate</td><td>Visible deliberation; refusal carries reasoning</td></tr>
@@ -494,7 +499,7 @@ posture = load()
 
         <h2>Key Design Decisions</h2>
         <ul>
-          <li>Runtime, not training-time: Works with any LLM without fine-tuning</li>
+          <li>Runtime checks can review a draft without fine-tuning</li>
           <li>Local-first: All governance state persists locally (Redis or file fallback)</li>
           <li>Fail-closed: Import failures, config errors → block, never silently pass</li>
           <li>Multi-agent native: Any agent can join via HTTP gateway or direct Python API</li>
@@ -881,7 +886,7 @@ python scripts/gateway.py --port 7700 --token YOUR_SECRET
         </blockquote>
 
         <h2>What We Built</h2>
-        <p>ToneSoul is not a chatbot, not a fine-tuned model, and not a prompt template. It is a governance layer that wraps around any LLM and adds:</p>
+        <p>ToneSoul is not a chatbot, not a fine-tuned model, and not a prompt template. It reviews model output and adds:</p>
         <ul>
           <li>Memory that decays — important patterns crystallize, noise fades naturally</li>
           <li>Tension scoring — every response is evaluated for how much it drifts from what the system has established</li>

@@ -4,11 +4,11 @@
 > ToneSoul puts an auditable governance layer around model output: it records dissent, checks boundary claims, emits traces, and makes failures inspectable.
 
 > Purpose: public entrypoint for ToneSoul's current architecture, governance posture, and practical onboarding.
-> Last Updated: 2026-07-10
+> Last Updated: 2026-12-12
 >
 > Built by Fan-Wei Huang (黃梵威) with AI collaborators whose contributions are traceable in git history and project lineage. This is an accountability record, not a claim about AI consciousness.
 
-[繁體中文](README.zh-TW.md)
+[繁體中文](README.zh-TW.md) · [For AI readers](https://huangfanwei25-lang.github.io/tonesoul52/llms.txt) · [Check a Council decision (JSON)](https://huangfanwei25-lang.github.io/tonesoul52/choice-example.json)
 
 ## 90-Second Read
 

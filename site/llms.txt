@@ -1,0 +1,31 @@
+# ToneSoul / 語魂 (YuHun)
+
+> How can an AI take responsibility for what it said when the next decision may be made by a different model? ToneSoul is an open-source AI governance project. Its Python toolkit, tonesoul52, checks draft answers, records disagreement and makes decisions open to review.
+
+語魂問的是，換了模型以後，誰還能說清楚上一次為什麼那樣選、誰曾反對、什麼證據足以改變決定？「我選擇故我在」把責任放在能被追溯、質疑與修正的選擇上。
+
+## A choice to revisit / 留給下一個模型的選擇
+
+A release note says the 1.0.1 wheel is 720836 bytes. A rules-mode Council approved it. Would you publish that number?
+
+The 1.0.0 wheel was 720836 bytes. The 1.0.1 wheel was 965895 bytes. In one recorded comparison, the Council approved both the correct and the incorrect drafts with the same references. A reviewer can correct the number by matching the full filename to the PyPI record. The original verdict still matters because it explains why a later reviewer might repeat the mistake.
+
+同一組引用，Council 兩次都放行。核對完整檔名才知道，720836 位元組屬於 1.0.0，1.0.1 的 wheel 是 965895 位元組。交接時，保留原先的判斷、反對理由、修正依據與仍待確認的事。接手者可以改判。紀錄有來源，當下的行動仍須有授權。
+
+- [Paired example in JSON](https://huangfanwei25-lang.github.io/tonesoul52/choice-example.json): exact drafts, evidence, observed verdicts and a correction. A historical example, not a benchmark score.
+- [PyPI source](https://pypi.org/pypi/tonesoul52/1.0.1/json): match the filename in `urls` and compare `size` in bytes.
+
+## What carries forward / 能延續什麼
+
+A later model can inspect a record without claiming first-person memory of the event. Continuity is a design goal. The toolkit does not establish consciousness, transfer memory automatically or guarantee factual accuracy. Rules can miss paraphrases.
+
+- [Choice and identity](https://github.com/huangfanwei25-lang/tonesoul52/blob/master/docs/philosophy/choice_identity_principle.md): the philosophy and its engineering limits.
+- [Accountability](https://huangfanwei25-lang.github.io/tonesoul52/accountability.html): public corrections and how they arose.
+- [Claim boundaries](https://github.com/huangfanwei25-lang/tonesoul52/blob/master/AXIOMS.json): declared principles and enforcement status.
+
+## Try or inspect / 實作與查核
+
+- [Current source](https://github.com/huangfanwei25-lang/tonesoul52): quickstart and limitations.
+- [繁體中文](https://github.com/huangfanwei25-lang/tonesoul52/blob/master/README.zh-TW.md): 中文導覽與實作方式。
+- [Package](https://pypi.org/project/tonesoul52/): Python 3.10+, install with `python -m pip install "tonesoul52>=1.0.1"`. A model-free check is `ts validate draft.txt --json`.
+- [Contributor guide](https://github.com/huangfanwei25-lang/tonesoul52/blob/master/docs/AI_QUICKSTART.md): for authorized work in a local checkout. Reading this overview requires no setup.
