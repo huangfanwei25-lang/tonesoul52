@@ -1,0 +1,75 @@
+{
+  "catalogue_page_slug": "aizhu-ti-xing-yu-zi-wo-xue-xi-lun-wen",
+  "note": "第 03–24 篇按排程逐篇加入，不預先填未核對的作者與證據等級。公開層每篇只含 github.md 與 index.json。",
+  "papers": [
+    {
+      "arxiv": "2310.13548",
+      "authors": [
+        "Mrinank Sharma",
+        "Meg Tong",
+        "Tomasz Korbak"
+      ],
+      "background": false,
+      "category": "問責／稽核治理",
+      "evidence": "E1",
+      "files": {
+        "github": "01-sycophancy-sharma-2025/github.md",
+        "index": "01-sycophancy-sharma-2025/index.json"
+      },
+      "limitations": "人類偏好只是諂媚的可能部分成因，非定論；2023 年五個舊模型，數字不套用到今天的模型。",
+      "n": 1,
+      "slug": "01-sycophancy-sharma-2025",
+      "status": "done",
+      "title": "Towards Understanding Sycophancy in Language Models",
+      "tonesoul_mapping": [
+        "誠實 vs 討好",
+        "誠實為穩定之前提"
+      ],
+      "tonesoul_status": "E1 外部支持；語魂機制未驗證",
+      "url": "https://arxiv.org/abs/2310.13548",
+      "venue_date": "arXiv v4 2025-05-10 (v1 2023-10-20)"
+    },
+    {
+      "arxiv": "2411.00986",
+      "authors": [
+        "Robert Long",
+        "Jeff Sebo",
+        "Patrick Butlin",
+        "Kathleen Finlinson",
+        "Kyle Fish",
+        "Jacqueline Harding",
+        "Jacob Pfau",
+        "Toni Sims",
+        "Jonathan Birch",
+        "David Chalmers"
+      ],
+      "background": false,
+      "category": "主體性／自我",
+      "checked": "2026-12-11",
+      "evidence": "E5",
+      "files": {
+        "github": "02-ai-welfare-long-2024/github.md",
+        "index": "02-ai-welfare-long-2024/index.json"
+      },
+      "limitations": "哲學論證型報告，無新實驗、無新數據，結論只到「現實可能性」；§2.3.2 與 §3.2.2 已於 2026-12-11 下午補讀完成，全文皆已細讀（參考文獻僅掃過標題）；調查數字為轉引（Francken 等 2022；Bourget and Chalmers 2023），非本報告實測。",
+      "n": 2,
+      "note": "FB 貼文（789 字，附哲學水墨圖）已於 2026-12-11 經梵批准發佈至專頁「Ai 能做到什麼」。",
+      "slug": "02-ai-welfare-long-2024",
+      "status": "done",
+      "title": "Taking AI Welfare Seriously",
+      "tonesoul_mapping": [
+        "主體性從形上學斷言轉成風險管理",
+        "不知道就說不知道",
+        "少看行為、多看內部／架構證據"
+      ],
+      "tonesoul_status": "E5 對照；語魂機制未驗證",
+      "url": "https://arxiv.org/abs/2411.00986",
+      "venue_date": "arXiv, submitted 2024-11-04",
+      "fb_post_url": "https://facebook.com/61582692249815/posts/pfbid0YhTM3ciXdY42d4nqsBD9AywxFnySSZT4Fg4d6hG8XV4tdmGeG5ioGojLTJ3D4Lbbl/",
+      "fb_published": "2026-12-11"
+    }
+  ],
+  "production": "一天一篇，2026-12-10 至 2027-01-02；產出節奏不等於發佈節奏，發佈由梵另外決定。",
+  "series": "AI主體性與自我學習論文",
+  "total": 24
+}
