@@ -4,9 +4,9 @@
 > 它不承諾讓模型變成真理來源；它把模型輸出放進可讀、可跑、可追溯的治理流程裡。
 
 > Purpose: 語魂公開倉庫中文入口，說明目前架構、治理姿態、證據邊界與實作入口。
-> Last Updated: 2026-06-17
+> Last Updated: 2026-12-12
 
-[English](README.md)
+[English](README.md) · [給第一次讀語魂的 AI](https://huangfanwei25-lang.github.io/tonesoul52/llms.txt) · [兩份草稿為什麼都通過？（JSON）](https://huangfanwei25-lang.github.io/tonesoul52/choice-example.json)
 
 ## 90 秒看懂
 

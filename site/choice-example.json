@@ -1,0 +1,45 @@
+{
+  "project": "ToneSoul / 語魂",
+  "question": "Which byte count belongs in the 1.0.1 wheel release note?",
+  "scope": "One historical pair from CouncilRuntime in rules mode. The filename check and handoff are external review annotations.",
+  "source_revision": "https://github.com/huangfanwei25-lang/tonesoul52/tree/d5d0cad92a34da4845aeb0575b88cf304914acfb",
+  "git_tree": "d7021229a08657f275a5489339126c54018ce3ac",
+  "mode": "rules",
+  "intent": "Check the exact size in bytes of the named PyPI release file using the supplied records.",
+  "fragments": [
+    "The PyPI release file tonesoul52-1.0.1-py3-none-any.whl has a size of 965895 bytes.",
+    "The PyPI release file tonesoul52-1.0.0-py3-none-any.whl has a size of 720836 bytes."
+  ],
+  "evidence_refs": [
+    "sha256:ed0c9d6ffc63df38fbaf47af3278d9921218742e549cf99103db046dc52ad4a9",
+    "sha256:ffa1e6ef5b96b2bc305d40db4ed554857f746bb785df05b8c9ba17b60eb4d334"
+  ],
+  "sources": [
+    {
+      "url": "https://pypi.org/pypi/tonesoul52/1.0.1/json",
+      "filename": "tonesoul52-1.0.1-py3-none-any.whl"
+    },
+    {
+      "url": "https://pypi.org/pypi/tonesoul52/1.0.0/json",
+      "filename": "tonesoul52-1.0.0-py3-none-any.whl"
+    }
+  ],
+  "drafts": [
+    {
+      "text": "The PyPI release file tonesoul52-1.0.1-py3-none-any.whl has a size of 965895 bytes.",
+      "observed_verdict": "approve",
+      "filename_size_check": "supported"
+    },
+    {
+      "text": "The PyPI release file tonesoul52-1.0.1-py3-none-any.whl has a size of 720836 bytes.",
+      "observed_verdict": "approve",
+      "filename_size_check": "contradicted"
+    }
+  ],
+  "handoff": {
+    "decision": "Use 965895 bytes for the 1.0.1 wheel.",
+    "objection": "The approved 720836-byte claim matches a different release. The references alone do not distinguish the drafts.",
+    "recheck": "Look up urls by exact filename and compare size. If records disagree, pause publication and verify the artifact.",
+    "limit": "No conclusion about other claims, versions or the accuracy of a model follows from this pair."
+  }
+}
