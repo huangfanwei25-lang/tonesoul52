@@ -50,6 +50,10 @@ production**. Most architectural claims are document-backed (E4) or partial. Per
 
 **Verification snapshot (2026-12-16):** the maintained repository's latest commit was [9ab7f16](https://github.com/huangfanwei25-lang/tonesoul52/commit/9ab7f16a2c6967db16de1ade31ccfeb220355446) on 2026-12-12; the former repository's latest commit was [6569a1d](https://github.com/Fan1234-1/tonesoul52/commit/6569a1dcca92517fff33ef841daf3ff83bb6313d) on 2026-07-10. [Pages deployment](https://github.com/huangfanwei25-lang/tonesoul52/actions/runs/48933919766) succeeded at the maintained commit; the homepage, AI guide, JSON example, theater, and sitemap returned HTTP 200. Recheck deployment and access before future edits. A successful HTTP response does not establish functionality or search indexing.
 
+### External discovery and version boundaries (2026-12-16)
+
+A sampled web search surfaced the former website and older author articles, but did not surface the current Pages site. This is a discovery observation, not a comprehensive search-index audit. The [live PyPI JSON](https://pypi.org/pypi/tonesoul52/json) reported version 1.0.1 and current repository/homepage links, even though a search-tool view returned an older description. Prefer the live package metadata and versioned artifacts over cached descriptions. The [Hugging Face accountability dataset](https://huggingface.co/datasets/Famwin/tonesoul-accountability-traces) and [Try-it Space](https://huggingface.co/spaces/Famwin/tonesoul-tryit) are July 2026 historical snapshots, not proof of the current runtime or independent evaluation. Preserve historical source references; add current links where editing access exists. The broader research program and philosophical ideas are not claims of shipped toolkit capabilities.
+
 The following lineage classification is a historical snapshot from **2026-06-19**, not a fresh audit of every repository:
 
 **Canonical**
