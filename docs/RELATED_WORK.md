@@ -18,6 +18,16 @@ ToneSoul solved it. None of the work below "validates" or "converges toward"
 ToneSoul; several entries directly **challenge** its core design choices, and
 those challenges are kept in front rather than buried.
 
+## December 2026 source cross-check (abstract level)
+
+- [Huang et al., ICLR 2024](https://proceedings.iclr.cc/paper_files/paper/2024/hash/8b4add8b0aa8749d80a34ca5d941c355-Abstract-Conference.html): intrinsic reasoning correction can fail or degrade outcomes.
+- [Kamoi et al., TACL 2024](https://aclanthology.org/2024.tacl-1.78/): reliable external feedback and training are distinct from prompted self-correction; avoid generalizing successes from especially suitable tasks.
+- [Wu et al., EMNLP 2024](https://aclanthology.org/2024.emnlp-main.714/): key-condition verification is a competing method reporting gains without external feedback in its tested setting. It does not establish general self-correction.
+- [Reflective tool-use benchmark, Findings of ACL 2026](https://aclanthology.org/2026.findings-acl.86/): reports difficulty identifying assistant-originated tool errors. Detection and repair should be measured separately.
+- [W3C PROV-DM](https://www.w3.org/TR/prov-dm/): a provenance model for entities, activities and agents, not a truth or authorization guarantee.
+
+These are research questions for ToneSoul, not evidence of its performance. A future matched-budget experiment could compare no revision, same-model review, key-condition verification and independent evidence, measuring error detection, correction, correct-to-wrong regressions and cost on held-out tasks. No such comparison was run for this update.
+
 ## 1. Where ToneSoul sits
 
 The honest framing: structured, inspectable **accountability artifacts** —
