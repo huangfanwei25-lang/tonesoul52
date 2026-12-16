@@ -15,6 +15,12 @@ The 1.0.0 wheel was 720836 bytes. The 1.0.1 wheel was 965895 bytes. In one recor
 - [Paired example in JSON](https://huangfanwei25-lang.github.io/tonesoul52/choice-example.json): exact drafts, evidence, observed verdicts and a correction. A historical example, not a benchmark score.
 - [PyPI source](https://pypi.org/pypi/tonesoul52/1.0.1/json): match the filename in `urls` and compare `size` in bytes.
 
+## Project migration / 專案遷移
+
+The maintained source is [huangfanwei25-lang/tonesoul52](https://github.com/huangfanwei25-lang/tonesoul52); its [public website](https://huangfanwei25-lang.github.io/tonesoul52/) and [canonical scope](https://github.com/huangfanwei25-lang/tonesoul52/blob/master/CANONICAL_SCOPE.md) identify the current entrypoints. The former Fan1234-1 repository and site are historical entrypoints, not the maintained source. The migration snapshot is dated 2026-12-16; check the current deployment before relying on it.
+
+現行維護入口為上述儲存庫與官網。舊 Fan1234-1 網站及倉庫保留歷史意義，不應當作最新版本或認定已自動轉址。研究草案與已驗證的工程能力仍須分開。
+
 ## What carries forward / 能延續什麼
 
 A later model can inspect a record without claiming first-person memory of the event. Continuity is a design goal. The toolkit does not establish consciousness, transfer memory automatically or guarantee factual accuracy. Rules can miss paraphrases.
