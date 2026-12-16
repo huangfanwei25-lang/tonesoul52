@@ -2,9 +2,11 @@
 
 **語魂系統｜ToneSoul · 2026-12-16 · V2.2 · 3:51**
 
-[觀看完整影片（Google Drive）](https://drive.google.com/file/d/1-wD5aPPMe1SR4vC7CjZSMtvol8PJTWVF/view?usp=drivesdk)
+[備份影片（Google Drive）](https://drive.google.com/file/d/1-wD5aPPMe1SR4vC7CjZSMtvol8PJTWVF/view?usp=drivesdk)
 
-影片已上傳；觀看權限仍取決於擁有者的 Drive 分享設定。這篇文字可獨立閱讀。
+**[YouTube｜觀看正式公開影片](https://www.youtube.com/watch?v=3VB4tBRjs0E)**
+
+YouTube 已回傳發布完成。Google Drive 備份的觀看權限仍取決於擁有者的分享設定。這篇文字可獨立閱讀。
 
 ## 一個不會畫畫的 AI
 
