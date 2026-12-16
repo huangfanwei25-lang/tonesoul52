@@ -6,7 +6,7 @@
 > Purpose: 語魂公開倉庫中文入口，說明目前架構、治理姿態、證據邊界與實作入口。
 > Last Updated: 2026-12-12
 
-[English](README.md) · [給第一次讀語魂的 AI](https://huangfanwei25-lang.github.io/tonesoul52/llms.txt) · [兩份草稿為什麼都通過？（JSON）](https://huangfanwei25-lang.github.io/tonesoul52/choice-example.json)
+[正式官網](https://huangfanwei25-lang.github.io/tonesoul52/) · [專案遷移與歷史](https://github.com/huangfanwei25-lang/tonesoul52/blob/master/CANONICAL_SCOPE.md) · [English](README.md) · [給第一次讀語魂的 AI](https://huangfanwei25-lang.github.io/tonesoul52/llms.txt) · [兩份草稿為什麼都通過？（JSON）](https://huangfanwei25-lang.github.io/tonesoul52/choice-example.json)
 
 ## 90 秒看懂
 
