@@ -8,7 +8,7 @@
 >
 > Built by Fan-Wei Huang (黃梵威) with AI collaborators whose contributions are traceable in git history and project lineage. This is an accountability record, not a claim about AI consciousness.
 
-[繁體中文](README.zh-TW.md) · [For AI readers](https://huangfanwei25-lang.github.io/tonesoul52/llms.txt) · [Check a Council decision (JSON)](https://huangfanwei25-lang.github.io/tonesoul52/choice-example.json)
+[Official website](https://huangfanwei25-lang.github.io/tonesoul52/) · [Project migration and lineage](https://github.com/huangfanwei25-lang/tonesoul52/blob/master/CANONICAL_SCOPE.md) · [繁體中文](https://github.com/huangfanwei25-lang/tonesoul52/blob/master/README.zh-TW.md) · [For AI readers](https://huangfanwei25-lang.github.io/tonesoul52/llms.txt) · [Check a Council decision (JSON)](https://huangfanwei25-lang.github.io/tonesoul52/choice-example.json)
 
 ## 90-Second Read
 

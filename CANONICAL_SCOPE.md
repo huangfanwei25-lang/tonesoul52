@@ -4,7 +4,7 @@
 > what evidence level — for the external reviewers `CALL_FOR_REVIEW.md` invites.
 >
 > Status: hand-authored **consolidation, not a new source of truth**. It points to the canonical
-> docs and reflects the GitHub repo state on 2026-06-19; it introduces **no new claims**. Where this
+> docs and reflects the lineage snapshot from 2026-06-19, with the public entrypoint rechecked on 2026-12-16; it introduces **no new capability claims**. Where this
 > document and the canonical sources (or the code) disagree, **they win**.
 
 ## 1. What ToneSoul IS
@@ -46,8 +46,15 @@ production**. Most architectural claims are document-backed (E4) or partial. Per
 
 ## 4. Canonical repo vs lineage vs separate
 
-There is **one canonical repo: `tonesoul52`** (this one). The author has ~26 GitHub repositories;
-many share the ToneSoul name or lineage. This is the map, by **actual GitHub state on 2026-06-19**:
+**Current maintained source:** [huangfanwei25-lang/tonesoul52](https://github.com/huangfanwei25-lang/tonesoul52). **Current public website:** [ToneSoul](https://huangfanwei25-lang.github.io/tonesoul52/). The former [Fan1234-1 repository](https://github.com/Fan1234-1/tonesoul52) and [former website](https://fan1234-1.github.io/tonesoul52/) are historical entrypoints, not the maintained source. They remain public; this does not mean that the old repository is formally archived or that its URLs redirect.
+
+**Verification snapshot (2026-12-16):** the maintained repository's latest commit was [9ab7f16](https://github.com/huangfanwei25-lang/tonesoul52/commit/9ab7f16a2c6967db16de1ade31ccfeb220355446) on 2026-12-12; the former repository's latest commit was [6569a1d](https://github.com/Fan1234-1/tonesoul52/commit/6569a1dcca92517fff33ef841daf3ff83bb6313d) on 2026-07-10. [Pages deployment](https://github.com/huangfanwei25-lang/tonesoul52/actions/runs/48933919766) succeeded at the maintained commit; the homepage, AI guide, JSON example, theater, and sitemap returned HTTP 200. Recheck deployment and access before future edits. A successful HTTP response does not establish functionality or search indexing.
+
+### External discovery and version boundaries (2026-12-16)
+
+A sampled web search surfaced the former website and older author articles, but did not surface the current Pages site. This is a discovery observation, not a comprehensive search-index audit. The [live PyPI JSON](https://pypi.org/pypi/tonesoul52/json) reported version 1.0.1 and current repository/homepage links, even though a search-tool view returned an older description. Prefer the live package metadata and versioned artifacts over cached descriptions. The [Hugging Face accountability dataset](https://huggingface.co/datasets/Famwin/tonesoul-accountability-traces) and [Try-it Space](https://huggingface.co/spaces/Famwin/tonesoul-tryit) are July 2026 historical snapshots, not proof of the current runtime or independent evaluation. Preserve historical source references; add current links where editing access exists. The broader research program and philosophical ideas are not claims of shipped toolkit capabilities.
+
+The following lineage classification is a historical snapshot from **2026-06-19**, not a fresh audit of every repository:
 
 **Canonical**
 - `tonesoul52` — the project. Everything else is ancestor, component, or separate.

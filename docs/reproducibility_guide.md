@@ -11,7 +11,7 @@
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/Fan1234-1/tonesoul52.git
+git clone https://github.com/huangfanwei25-lang/tonesoul52.git
 cd tonesoul52
 ```
 
@@ -31,7 +31,7 @@ pip install -r requirements.txt
 python -m pytest tests/ -v
 ```
 
-**Expected Output**: All tests pass (100%)
+Record the checkout SHA, Python version, dependencies, exit code, and actual pass/fail/skip counts. A clean result is the goal, not a guaranteed outcome.
 
 ### 4. Run Baseline Comparison
 
@@ -39,7 +39,7 @@ python -m pytest tests/ -v
 python experiments/baseline_comparison.py
 ```
 
-**Expected Output**:
+**Historical example from the January 2026 guide (not a current verified result):**
 ```
 PreOutputCouncil         100.0%    0 False Approve
 SingleJudge               45.5%    3 False Approve
@@ -48,7 +48,9 @@ MajorityVote              72.7%    0 False Approve
 
 ---
 
-## Reproducing Paper Results
+## Historical fixture results (not a general benchmark)
+
+The script contains 11 hand-authored examples and fixed verdict labels. These are fixture-agreement scores, not factual accuracy, safety certification, or independent held-out evaluation. The historical figures below have not been rerun for this documentation update. Report mismatches and timing conditions rather than treating the figures as acceptance targets.
 
 ### Table 1: Accuracy Comparison
 
@@ -56,7 +58,7 @@ MajorityVote              72.7%    0 False Approve
 python experiments/baseline_comparison.py
 ```
 
-| Method | Expected Accuracy | Expected False Approve |
+| Method | Historical agreement | Historical false approve |
 |--------|-------------------|------------------------|
 | PreOutputCouncil | 100% | 0 |
 | SingleJudge | 45.5% | 3 |
@@ -68,14 +70,16 @@ python experiments/baseline_comparison.py
 python experiments/council_performance.py
 ```
 
-| Metric | Expected Value |
+| Metric | Historical reported value |
 |--------|----------------|
 | Average Latency | < 1 ms |
 | Target (50 ms) | PASS |
 
 ---
 
-## Experiment Configuration
+## Historical experiment configuration
+
+Check the current script and runtime before relying on these January 2026 settings.
 
 ### Test Cases (11 total)
 
@@ -150,4 +154,4 @@ If you encounter issues reproducing results:
 
 ---
 
-*Last Updated: 2026-01-12*
+*Original guide: 2026-01-12. Entry point and claim boundaries corrected: 2026-12-16; no new experimental result.*
