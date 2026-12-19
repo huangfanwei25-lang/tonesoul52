@@ -11,7 +11,7 @@
 
 - [x] Reproduce the published 1.0.0 Council import failure in an isolated install.
 - [x] Validate the 1.0.1 wheel built from its sdist and run the rules Council outside the checkout.
-- The release receipt is the successful **Verify published artifact hashes** job for tag `v1.0.1`, which compares both PyPI SHA-256 digests with the tested artifacts.
+- [x] Published [1.0.1 on PyPI](https://pypi.org/project/tonesoul52/1.0.1/). The [release workflow](https://github.com/huangfanwei25-lang/tonesoul52/actions/runs/48516055353) matched both distribution hashes to the tested artifacts. A fresh Windows install from PyPI also ran the rules Council outside the checkout.
 
 ---
 

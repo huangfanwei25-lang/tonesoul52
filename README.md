@@ -34,7 +34,9 @@ ts validate draft.txt --json
 python scripts/run_changed_surface_checks.py --repo-root . --changed-file README.md --out-dir temp/quickstart
 ```
 
-The second command should derive `documentation`, `external_effect_status: not_assessed`, and four checks: `protected_paths`, `docs_consistency`, `doc_links`, `diff_check`. This experimental/shadow receipt is **not publication permission**.
+With just the installed package, you can replay the same Council review with two different intents. [Four runs on the 1.0.1 wheel](AI_ONBOARDING.md#inspect-one-council-decision-from-an-installed-wheel).
+
+The repository check should derive `documentation`, `external_effect_status: not_assessed`, and four checks: `protected_paths`, `docs_consistency`, `doc_links`, `diff_check`. This experimental/shadow receipt is **not publication permission**.
 
 ## Not This
 
