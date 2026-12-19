@@ -1,0 +1,29 @@
+{
+  "arxiv": "2310.13548",
+  "authors": [
+    "Mrinank Sharma",
+    "Meg Tong",
+    "Tomasz Korbak"
+  ],
+  "background": false,
+  "category": "問責／稽核治理",
+  "checked": "2026-12-10",
+  "evidence": "E1",
+  "files": {
+    "github": "01-sycophancy-sharma-2025/github.md",
+    "index": "01-sycophancy-sharma-2025/index.json"
+  },
+  "limitations": "人類偏好只是諂媚的可能部分成因，非定論；2023 年五個舊模型，數字不套用到今天的模型；未測試任何解法，也未測試語魂。",
+  "n": 1,
+  "note": "FB 貼文 551 字，尚未發佈，發佈須梵另行批准。",
+  "slug": "01-sycophancy-sharma-2025",
+  "status": "done",
+  "title": "Towards Understanding Sycophancy in Language Models",
+  "tonesoul_mapping": [
+    "誠實 vs 討好",
+    "誠實為穩定之前提"
+  ],
+  "tonesoul_status": "E1 外部支持；語魂機制未驗證",
+  "url": "https://arxiv.org/abs/2310.13548",
+  "venue_date": "arXiv v4 2025-05-10 (v1 2023-10-20)"
+}
