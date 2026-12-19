@@ -8,6 +8,8 @@ on:
     branches: [master, main, dev]
     paths:
       - "spec/external_source_registry.yaml"
+      - "spec/open_source_apps.yaml"
+      - "tonesoul/perception/source_registry.py"
       - "scripts/verify_external_source_registry.py"
       - "scripts/run_external_source_registry_check.py"
       - "tests/test_workflow_contracts.py"
@@ -19,6 +21,8 @@ on:
     branches: [master, main, dev]
     paths:
       - "spec/external_source_registry.yaml"
+      - "spec/open_source_apps.yaml"
+      - "tonesoul/perception/source_registry.py"
       - "scripts/verify_external_source_registry.py"
       - "scripts/run_external_source_registry_check.py"
       - "tests/test_workflow_contracts.py"
@@ -55,6 +59,13 @@ jobs:
       - name: Run external source registry check (blocking)
         run: |
           python scripts/run_external_source_registry_check.py --strict
+
+      - name: Show weekly review deadlines
+        if: always() && github.event_name == 'schedule'
+        run: |
+          if [ -f docs/status/external_source_registry_latest.md ]; then
+            cat docs/status/external_source_registry_latest.md >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Upload external source artifacts
         if: always()

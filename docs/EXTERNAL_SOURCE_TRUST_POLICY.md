@@ -17,6 +17,8 @@ Under a "dark-forest" assumption, unknown URLs are untrusted until they pass exp
 5. Every curated source must include `reviewed_at` and stay within `review_cycle_days`.
 6. Shared open-source app repos must use `github.com` origin URLs.
 
+The weekly Actions summary lists each source due for review within 14 days. The due date is inclusive. Overdue reviews fail the strict check from the following day.
+
 The verifier checks the URLs recorded in the registry. During a review, follow HTTPS redirects, check the final hostname against the allowlist, and confirm that the source still serves its stated purpose.
 
 ## Canonical Registry

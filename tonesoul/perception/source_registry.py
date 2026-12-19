@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import ipaddress
 from dataclasses import dataclass, field
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Sequence
 from urllib.parse import urlparse
@@ -239,6 +239,13 @@ def evaluate_registry(
                 f"registry:{entry_id}:reviewed_at",
                 "fail",
                 f"stale review: age_days={age_days}, max={review_cycle_days}",
+            )
+        elif review_cycle_days - age_days <= 14:
+            due = reviewed_date + timedelta(days=review_cycle_days)
+            add_check(
+                f"registry:{entry_id}:reviewed_at",
+                "warn",
+                f"review due {due.isoformat()} ({review_cycle_days - age_days} days remaining)",
             )
         else:
             add_check(

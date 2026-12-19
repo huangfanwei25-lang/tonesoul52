@@ -7,6 +7,15 @@
 
 ---
 
+## Follow-up to PR #12 (2026-12-12)
+
+- [x] Verified source review boundaries at 15, 14, 0 and -1 days remaining.
+- [x] Replayed both ice-point claims with `python -m scripts.probe_council_ice_point`.
+  Both blocked for the generic intent and both approved for the topic-specific intent.
+- [x] Confirmed `Test Python 3.12` and `Lint and Format Check` run for PRs to master.
+
+---
+
 ## PyPI wheel release (2026-12-10)
 
 - [x] Reproduce the published 1.0.0 Council import failure in an isolated install.
